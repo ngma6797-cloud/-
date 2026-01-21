@@ -5,147 +5,180 @@
 <title>حماية النجم</title>
 
 <style>
+*{box-sizing:border-box}
 body{
   margin:0;
-  background:black;
-  color:#00ffcc;
-  font-family:Tahoma;
-  overflow:hidden;
+  font-family:Tajawal, Tahoma;
+  background:#05080d;
+  color:#e8fdf9;
   direction:rtl;
+  overflow:hidden;
 }
-.matrix{
+
+/* خلفية متحركة */
+.bg{
   position:fixed;
-  width:100%;
-  height:100%;
-  background:url("https://i.imgur.com/6Z8F6XK.gif");
-  opacity:0.18;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, #00ffd533, transparent 40%),
+    radial-gradient(circle at 80% 80%, #00aaff22, transparent 40%),
+    linear-gradient(180deg,#05080d,#020406);
+  animation:bgMove 10s infinite alternate;
   z-index:-1;
 }
-.box{
+@keyframes bgMove{
+  from{filter:hue-rotate(0deg)}
+  to{filter:hue-rotate(40deg)}
+}
+
+/* الصفحات */
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.6s;
+}
+.page.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* كرت */
+.card{
   width:92%;
-  max-width:440px;
-  margin:90px auto;
-  background:rgba(0,0,0,0.8);
-  border:1px solid #00ffcc;
-  border-radius:14px;
-  padding:20px;
+  max-width:420px;
+  background:rgba(10,20,30,.85);
+  border-radius:18px;
+  padding:28px;
+  box-shadow:0 0 40px #00ffd533;
   text-align:center;
-  box-shadow:0 0 20px #00ffcc55;
 }
-select,button{
-  margin-top:10px;
-  padding:10px;
-  font-size:15px;
-  background:#00ffcc;
+
+/* أزرار منورة */
+.btn{
+  margin-top:25px;
+  padding:14px;
+  width:100%;
   border:none;
+  border-radius:12px;
+  font-size:16px;
+  background:linear-gradient(90deg,#00ffd5,#00aaff);
+  color:#001;
   cursor:pointer;
-  width:100%;
+  box-shadow:0 0 15px #00ffd5aa;
+  animation:pulse 2s infinite;
 }
+@keyframes pulse{
+  0%{box-shadow:0 0 10px #00ffd588}
+  50%{box-shadow:0 0 25px #00ffd5ff}
+  100%{box-shadow:0 0 10px #00ffd588}
+}
+
+/* تحميل */
 .progress{
-  width:100%;
-  height:18px;
-  border:1px solid #00ffcc;
-  margin-top:15px;
+  margin-top:25px;
+  height:14px;
+  background:#0b1a22;
+  border-radius:20px;
+  overflow:hidden;
 }
-#bar{
+.bar{
   height:100%;
   width:0%;
-  background:#00ffcc;
+  background:linear-gradient(90deg,#00ffd5,#00aaff);
+  transition:.3s;
 }
-.log{
-  margin-top:12px;
-  font-size:13px;
-  text-align:right;
-  max-height:120px;
-  overflow:auto;
-  border-top:1px dashed #00ffcc;
-  padding-top:8px;
+
+/* شاشة النجاح */
+.success{
+  font-size:22px;
+  color:#00ffd5;
 }
-.timer{
-  margin-top:8px;
-  font-size:14px;
+.check{
+  font-size:64px;
+  margin-bottom:10px;
+  animation:shake .4s 3;
+}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+  100%{transform:translateX(0)}
 }
 </style>
 </head>
 
 <body>
-<div class="matrix"></div>
+<div class="bg"></div>
 
-<div class="box">
-  <h2>🔐 نظام حماية النجم</h2>
-
-  <select id="country">
-    <option>🌍 اختر الدولة</option>
-    <option>🇪🇬 مصر</option>
-    <option>🇸🇦 السعودية</option>
-    <option>🇦🇪 الإمارات</option>
-    <option>🇲🇦 المغرب</option>
-  </select>
-
-  <p id="status">اضغط لبدء الفحص</p>
-
-  <div class="progress">
-    <div id="bar"></div>
+<!-- الصفحة 1 -->
+<div class="page active" id="p1">
+  <div class="card">
+    <h2>🔐 حماية النجم</h2>
+    <p>نظام أمان متقدم</p>
+    <button class="btn" onclick="go(2)">بدء الفحص</button>
   </div>
-
-  <div class="timer">⏱️ الوقت: <span id="time">0</span> ثانية</div>
-
-  <button onclick="scan()">بدء الحماية</button>
-
-  <div class="log" id="log"></div>
 </div>
 
-<audio id="beep" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0a2c1b8f1c.mp3"></audio>
+<!-- الصفحة 2 -->
+<div class="page" id="p2">
+  <div class="card">
+    <h3 id="status">تهيئة النظام...</h3>
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- الصفحة 3 -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="check">✔</div>
+    <div class="success">
+      انت الان في حماية النجم
+    </div>
+  </div>
+</div>
 
 <script>
 let bar=document.getElementById("bar");
 let statusText=document.getElementById("status");
-let logBox=document.getElementById("log");
-let timerSpan=document.getElementById("time");
-let beep=document.getElementById("beep");
 
-function speak(text){
-  let msg=new SpeechSynthesisUtterance(text);
-  msg.lang="ar-SA";
-  speechSynthesis.speak(msg);
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+  if(n===2) startScan();
 }
 
-function addLog(txt){
-  logBox.innerHTML+="• "+txt+"<br>";
-  logBox.scrollTop=logBox.scrollHeight;
-}
-
-function scan(){
-  beep.play();
-  speak("تم بدء نظام حماية النجم");
-  bar.style.width="0%";
-  logBox.innerHTML="";
-  let w=0,t=0;
-
-  statusText.innerText="جاري فحص النظام...";
-  addLog("بدء فحص الجهاز");
-  addLog("تحقق من اتصال الشبكة");
-
-  let timer=setInterval(()=>{timerSpan.innerText=++t;},1000);
+function startScan(){
+  let w=0;
+  const steps=[
+    "تهيئة النظام...",
+    "فحص الشبكة...",
+    "تحليل الملفات...",
+    "عزل الملفات الضارة...",
+    "تأمين النظام..."
+  ];
+  let step=0;
 
   let i=setInterval(()=>{
-    w++;
+    w+=2;
     bar.style.width=w+"%";
 
-    if(w==20){statusText.innerText="فحص الشبكة...";addLog("الشبكة آمنة");}
-    if(w==40){statusText.innerText="تحليل الملفات...";addLog("اكتشاف ملفات مشبوهة");}
-    if(w==60){statusText.innerText="عزل الملفات الضارة...";addLog("تم عزل 3 ملفات");}
-    if(w==80){statusText.innerText="منع محاولات الاختراق...";addLog("تم صد هجوم خارجي");}
+    if(w%20===0 && step<steps.length){
+      statusText.innerText=steps[step++];
+    }
 
     if(w>=100){
       clearInterval(i);
-      clearInterval(timer);
-      speak("تم تحديد الملفات الضارة. أنت الآن في حماية النجم");
-      statusText.innerText=
-      "تم تحديد الملفات الضاره ✔️\nانت الان في حماية النجم 😉";
-      addLog("النظام محمي بالكامل");
+      setTimeout(()=>go(3),600);
     }
-  },80);
+  },120);
 }
 </script>
 
