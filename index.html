@@ -2,36 +2,36 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>حماية النجم</title>
 
 <style>
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Tajawal,Tahoma;
+  font-family:Tajawal, Tahoma;
   background:#000;
   color:#eafcff;
   direction:rtl;
   overflow:hidden;
 }
 
-/* خلفية نجوم سينمائية */
-.stars, .stars:after{
+/* خلفية نجوم سينمائية قوية */
+.stars{
   position:fixed;
   inset:0;
-  background:transparent url("https://i.imgur.com/9QZ7J4F.png") repeat;
-  animation: moveStars 60s linear infinite;
-  z-index:-2;
+  background:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 60%, #9ff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #cff, transparent),
+    #000;
+  background-size: 300px 300px;
+  animation: starsMove 60s linear infinite;
+  z-index:-1;
 }
-.stars:after{
-  content:"";
-  background:url("https://i.imgur.com/9QZ7J4F.png") repeat;
-  animation-duration:120s;
-  opacity:.6;
-}
-@keyframes moveStars{
+@keyframes starsMove{
   from{background-position:0 0}
-  to{background-position:10000px 5000px}
+  to{background-position:1000px 2000px}
 }
 
 /* صفحات */
@@ -43,46 +43,66 @@ body{
 }
 .page.active{opacity:1; pointer-events:auto}
 
-/* كرت */
+/* كرت موبايل */
 .card{
-  width:92%; max-width:440px;
-  background:rgba(10,15,25,.85);
-  border-radius:18px;
-  padding:28px;
+  width:92%;
+  max-width:420px;
+  background:rgba(8,12,20,.88);
+  border-radius:20px;
+  padding:22px;
   text-align:center;
-  box-shadow:0 0 40px #00e5ffaa;
+  box-shadow:0 0 45px #00e5ff88;
 }
 
 /* زر منور */
 .btn{
-  margin-top:24px; width:100%;
-  padding:14px; border:none; border-radius:14px;
-  font-size:16px; cursor:pointer;
+  margin-top:22px;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
   background:linear-gradient(90deg,#00ffd5,#00aaff);
   color:#001;
-  box-shadow:0 0 18px #00ffd5cc;
+  box-shadow:0 0 22px #00ffd5cc;
   animation:pulse 2s infinite;
 }
 @keyframes pulse{
-  0%{box-shadow:0 0 10px #00ffd588}
-  50%{box-shadow:0 0 26px #00ffd5ff}
-  100%{box-shadow:0 0 10px #00ffd588}
+  0%{box-shadow:0 0 12px #00ffd588}
+  50%{box-shadow:0 0 30px #00ffd5ff}
+  100%{box-shadow:0 0 12px #00ffd588}
 }
 
 /* تحميل */
 .progress{
-  margin-top:22px; height:14px;
-  background:#0b1a22; border-radius:20px; overflow:hidden;
+  margin-top:20px;
+  height:14px;
+  background:#0b1a22;
+  border-radius:20px;
+  overflow:hidden;
 }
 .bar{
-  height:100%; width:0%;
+  height:100%;
+  width:0%;
   background:linear-gradient(90deg,#00ffd5,#00aaff);
-  transition:.25s;
+  transition:.3s;
+}
+
+/* شرح */
+.desc{
+  margin-top:14px;
+  font-size:14px;
+  line-height:1.7;
+  text-align:right;
+  color:#c9f7ff;
 }
 
 /* نجاح */
 .check{
-  font-size:72px; color:#00ffd5;
+  font-size:70px;
+  color:#00ffd5;
   animation:shake .45s 3;
 }
 @keyframes shake{
@@ -92,8 +112,11 @@ body{
   75%{transform:translateX(-6px)}
   100%{transform:translateX(0)}
 }
-.success{font-size:22px}
-.small{opacity:.85; margin-top:8px}
+.success{
+  font-size:22px;
+  margin-top:10px;
+}
+.small{opacity:.85; margin-top:6px}
 </style>
 </head>
 
@@ -104,7 +127,14 @@ body{
 <div class="page active" id="p1">
   <div class="card">
     <h2>🔐 حماية النجم</h2>
-    <p class="small">مراجعة شاملة للبيانات وتأمين النظام</p>
+    <div class="desc">
+      • تأمين الهاتف من محاولات الاختراق الخارجية.<br>
+      • فحص البيانات والاتصالات المشبوهة في الخلفية.<br>
+      • عزل الملفات الضارة ومنع تشغيلها تلقائيًا.<br>
+      • حماية الشبكة والواي فاي من التجسس.<br>
+      • مراقبة النشاط غير الطبيعي للتطبيقات.<br>
+      • تعزيز أمان الجهاز أثناء الاستخدام اليومي.
+    </div>
     <button class="btn" onclick="go(2)">بدء المراجعة</button>
   </div>
 </div>
@@ -114,7 +144,7 @@ body{
   <div class="card">
     <h3 id="status">تهيئة النظام…</h3>
     <div class="progress"><div class="bar" id="bar"></div></div>
-    <p class="small">المدة المتبقية: <span id="remain">40</span> ثانية</p>
+    <p class="small">الوقت المتبقي: <span id="remain">40</span> ثانية</p>
   </div>
 </div>
 
@@ -146,34 +176,34 @@ function go(n){
 }
 
 function startScan(){
-  let total=40; // ثانية
+  let total=40;
   let elapsed=0;
   const steps=[
     "جاري مراجعة البيانات",
-    "فحص الشبكة",
+    "فحص الشبكة والاتصالات",
     "تحليل الملفات",
-    "تتبع محاولات الاختراق",
+    "مراقبة التطبيقات",
     "عزل الملفات الضارة",
-    "تأمين النظام"
+    "تأمين النظام بالكامل"
   ];
-  let stepIndex=0;
+  let iStep=0;
 
-  speak("تم بدء المراجعة. جاري فحص البيانات الآن");
+  speak("تم بدء مراجعة البيانات. الرجاء الانتظار");
 
-  const tick=setInterval(()=>{
+  const timer=setInterval(()=>{
     elapsed++;
-    const percent=Math.min(100, Math.round((elapsed/total)*100));
+    const percent=Math.round((elapsed/total)*100);
     bar.style.width=percent+"%";
     remain.textContent=total-elapsed;
 
-    if(elapsed%7===1 && stepIndex<steps.length){
-      statusText.textContent=steps[stepIndex];
-      speak(steps[stepIndex]);
-      stepIndex++;
+    if(elapsed%7===1 && iStep<steps.length){
+      statusText.textContent=steps[iStep];
+      speak(steps[iStep]);
+      iStep++;
     }
 
     if(elapsed>=total){
-      clearInterval(tick);
+      clearInterval(timer);
       speak("تم تحديد الملفات الضارة. أنت الآن في حماية النجم");
       setTimeout(()=>go(3),700);
     }
