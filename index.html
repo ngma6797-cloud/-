@@ -8,146 +8,136 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  font-family:Tajawal, Tahoma;
-  background:#05080d;
-  color:#e8fdf9;
+  font-family:Tajawal,Tahoma;
+  background:#000;
+  color:#eafcff;
   direction:rtl;
   overflow:hidden;
 }
 
-/* خلفية متحركة */
-.bg{
+/* خلفية نجوم سينمائية */
+.stars, .stars:after{
   position:fixed;
   inset:0;
-  background:
-    radial-gradient(circle at 20% 20%, #00ffd533, transparent 40%),
-    radial-gradient(circle at 80% 80%, #00aaff22, transparent 40%),
-    linear-gradient(180deg,#05080d,#020406);
-  animation:bgMove 10s infinite alternate;
-  z-index:-1;
+  background:transparent url("https://i.imgur.com/9QZ7J4F.png") repeat;
+  animation: moveStars 60s linear infinite;
+  z-index:-2;
 }
-@keyframes bgMove{
-  from{filter:hue-rotate(0deg)}
-  to{filter:hue-rotate(40deg)}
+.stars:after{
+  content:"";
+  background:url("https://i.imgur.com/9QZ7J4F.png") repeat;
+  animation-duration:120s;
+  opacity:.6;
+}
+@keyframes moveStars{
+  from{background-position:0 0}
+  to{background-position:10000px 5000px}
 }
 
-/* الصفحات */
+/* صفحات */
 .page{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  opacity:0;
-  pointer-events:none;
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
   transition:.6s;
 }
-.page.active{
-  opacity:1;
-  pointer-events:auto;
-}
+.page.active{opacity:1; pointer-events:auto}
 
 /* كرت */
 .card{
-  width:92%;
-  max-width:420px;
-  background:rgba(10,20,30,.85);
+  width:92%; max-width:440px;
+  background:rgba(10,15,25,.85);
   border-radius:18px;
   padding:28px;
-  box-shadow:0 0 40px #00ffd533;
   text-align:center;
+  box-shadow:0 0 40px #00e5ffaa;
 }
 
-/* أزرار منورة */
+/* زر منور */
 .btn{
-  margin-top:25px;
-  padding:14px;
-  width:100%;
-  border:none;
-  border-radius:12px;
-  font-size:16px;
+  margin-top:24px; width:100%;
+  padding:14px; border:none; border-radius:14px;
+  font-size:16px; cursor:pointer;
   background:linear-gradient(90deg,#00ffd5,#00aaff);
   color:#001;
-  cursor:pointer;
-  box-shadow:0 0 15px #00ffd5aa;
+  box-shadow:0 0 18px #00ffd5cc;
   animation:pulse 2s infinite;
 }
 @keyframes pulse{
   0%{box-shadow:0 0 10px #00ffd588}
-  50%{box-shadow:0 0 25px #00ffd5ff}
+  50%{box-shadow:0 0 26px #00ffd5ff}
   100%{box-shadow:0 0 10px #00ffd588}
 }
 
 /* تحميل */
 .progress{
-  margin-top:25px;
-  height:14px;
-  background:#0b1a22;
-  border-radius:20px;
-  overflow:hidden;
+  margin-top:22px; height:14px;
+  background:#0b1a22; border-radius:20px; overflow:hidden;
 }
 .bar{
-  height:100%;
-  width:0%;
+  height:100%; width:0%;
   background:linear-gradient(90deg,#00ffd5,#00aaff);
-  transition:.3s;
+  transition:.25s;
 }
 
-/* شاشة النجاح */
-.success{
-  font-size:22px;
-  color:#00ffd5;
-}
+/* نجاح */
 .check{
-  font-size:64px;
-  margin-bottom:10px;
-  animation:shake .4s 3;
+  font-size:72px; color:#00ffd5;
+  animation:shake .45s 3;
 }
 @keyframes shake{
   0%{transform:translateX(0)}
-  25%{transform:translateX(-5px)}
-  50%{transform:translateX(5px)}
-  75%{transform:translateX(-5px)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
   100%{transform:translateX(0)}
 }
+.success{font-size:22px}
+.small{opacity:.85; margin-top:8px}
 </style>
 </head>
 
 <body>
-<div class="bg"></div>
+<div class="stars"></div>
 
-<!-- الصفحة 1 -->
+<!-- صفحة 1 -->
 <div class="page active" id="p1">
   <div class="card">
     <h2>🔐 حماية النجم</h2>
-    <p>نظام أمان متقدم</p>
-    <button class="btn" onclick="go(2)">بدء الفحص</button>
+    <p class="small">مراجعة شاملة للبيانات وتأمين النظام</p>
+    <button class="btn" onclick="go(2)">بدء المراجعة</button>
   </div>
 </div>
 
-<!-- الصفحة 2 -->
+<!-- صفحة 2 -->
 <div class="page" id="p2">
   <div class="card">
-    <h3 id="status">تهيئة النظام...</h3>
-    <div class="progress">
-      <div class="bar" id="bar"></div>
-    </div>
+    <h3 id="status">تهيئة النظام…</h3>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small">المدة المتبقية: <span id="remain">40</span> ثانية</p>
   </div>
 </div>
 
-<!-- الصفحة 3 -->
+<!-- صفحة 3 -->
 <div class="page" id="p3">
   <div class="card">
     <div class="check">✔</div>
-    <div class="success">
-      انت الان في حماية النجم
-    </div>
+    <div class="success">انت الان في حماية النجم</div>
   </div>
 </div>
 
 <script>
-let bar=document.getElementById("bar");
-let statusText=document.getElementById("status");
+const bar=document.getElementById("bar");
+const statusText=document.getElementById("status");
+const remain=document.getElementById("remain");
+
+function speak(text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="ar-EG";
+  u.rate=0.95;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
 
 function go(n){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -156,29 +146,38 @@ function go(n){
 }
 
 function startScan(){
-  let w=0;
+  let total=40; // ثانية
+  let elapsed=0;
   const steps=[
-    "تهيئة النظام...",
-    "فحص الشبكة...",
-    "تحليل الملفات...",
-    "عزل الملفات الضارة...",
-    "تأمين النظام..."
+    "جاري مراجعة البيانات",
+    "فحص الشبكة",
+    "تحليل الملفات",
+    "تتبع محاولات الاختراق",
+    "عزل الملفات الضارة",
+    "تأمين النظام"
   ];
-  let step=0;
+  let stepIndex=0;
 
-  let i=setInterval(()=>{
-    w+=2;
-    bar.style.width=w+"%";
+  speak("تم بدء المراجعة. جاري فحص البيانات الآن");
 
-    if(w%20===0 && step<steps.length){
-      statusText.innerText=steps[step++];
+  const tick=setInterval(()=>{
+    elapsed++;
+    const percent=Math.min(100, Math.round((elapsed/total)*100));
+    bar.style.width=percent+"%";
+    remain.textContent=total-elapsed;
+
+    if(elapsed%7===1 && stepIndex<steps.length){
+      statusText.textContent=steps[stepIndex];
+      speak(steps[stepIndex]);
+      stepIndex++;
     }
 
-    if(w>=100){
-      clearInterval(i);
-      setTimeout(()=>go(3),600);
+    if(elapsed>=total){
+      clearInterval(tick);
+      speak("تم تحديد الملفات الضارة. أنت الآن في حماية النجم");
+      setTimeout(()=>go(3),700);
     }
-  },120);
+  },1000);
 }
 </script>
 
