@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حماية النجم</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:#00ffcc;
+  font-family:Tahoma;
+  overflow:hidden;
+  direction:rtl;
+}
+.matrix{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url("https://i.imgur.com/6Z8F6XK.gif");
+  opacity:0.18;
+  z-index:-1;
+}
+.box{
+  width:92%;
+  max-width:440px;
+  margin:90px auto;
+  background:rgba(0,0,0,0.8);
+  border:1px solid #00ffcc;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 0 20px #00ffcc55;
+}
+select,button{
+  margin-top:10px;
+  padding:10px;
+  font-size:15px;
+  background:#00ffcc;
+  border:none;
+  cursor:pointer;
+  width:100%;
+}
+.progress{
+  width:100%;
+  height:18px;
+  border:1px solid #00ffcc;
+  margin-top:15px;
+}
+#bar{
+  height:100%;
+  width:0%;
+  background:#00ffcc;
+}
+.log{
+  margin-top:12px;
+  font-size:13px;
+  text-align:right;
+  max-height:120px;
+  overflow:auto;
+  border-top:1px dashed #00ffcc;
+  padding-top:8px;
+}
+.timer{
+  margin-top:8px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="matrix"></div>
+
+<div class="box">
+  <h2>🔐 نظام حماية النجم</h2>
+
+  <select id="country">
+    <option>🌍 اختر الدولة</option>
+    <option>🇪🇬 مصر</option>
+    <option>🇸🇦 السعودية</option>
+    <option>🇦🇪 الإمارات</option>
+    <option>🇲🇦 المغرب</option>
+  </select>
+
+  <p id="status">اضغط لبدء الفحص</p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <div class="timer">⏱️ الوقت: <span id="time">0</span> ثانية</div>
+
+  <button onclick="scan()">بدء الحماية</button>
+
+  <div class="log" id="log"></div>
+</div>
+
+<audio id="beep" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0a2c1b8f1c.mp3"></audio>
+
+<script>
+let bar=document.getElementById("bar");
+let statusText=document.getElementById("status");
+let logBox=document.getElementById("log");
+let timerSpan=document.getElementById("time");
+let beep=document.getElementById("beep");
+
+function speak(text){
+  let msg=new SpeechSynthesisUtterance(text);
+  msg.lang="ar-SA";
+  speechSynthesis.speak(msg);
+}
+
+function addLog(txt){
+  logBox.innerHTML+="• "+txt+"<br>";
+  logBox.scrollTop=logBox.scrollHeight;
+}
+
+function scan(){
+  beep.play();
+  speak("تم بدء نظام حماية النجم");
+  bar.style.width="0%";
+  logBox.innerHTML="";
+  let w=0,t=0;
+
+  statusText.innerText="جاري فحص النظام...";
+  addLog("بدء فحص الجهاز");
+  addLog("تحقق من اتصال الشبكة");
+
+  let timer=setInterval(()=>{timerSpan.innerText=++t;},1000);
+
+  let i=setInterval(()=>{
+    w++;
+    bar.style.width=w+"%";
+
+    if(w==20){statusText.innerText="فحص الشبكة...";addLog("الشبكة آمنة");}
+    if(w==40){statusText.innerText="تحليل الملفات...";addLog("اكتشاف ملفات مشبوهة");}
+    if(w==60){statusText.innerText="عزل الملفات الضارة...";addLog("تم عزل 3 ملفات");}
+    if(w==80){statusText.innerText="منع محاولات الاختراق...";addLog("تم صد هجوم خارجي");}
+
+    if(w>=100){
+      clearInterval(i);
+      clearInterval(timer);
+      speak("تم تحديد الملفات الضارة. أنت الآن في حماية النجم");
+      statusText.innerText=
+      "تم تحديد الملفات الضاره ✔️\nانت الان في حماية النجم 😉";
+      addLog("النظام محمي بالكامل");
+    }
+  },80);
+}
+</script>
+
+</body>
+</html>
